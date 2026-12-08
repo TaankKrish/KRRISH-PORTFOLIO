@@ -1,4 +1,5 @@
 import type {
+  ClientProjectEntry,
   ContactChannel,
   ExperienceEntry,
   NavItem,
@@ -9,11 +10,15 @@ import type {
 export const SITE_IDENTITY = {
   wordmark: "KRISH.",
   name: "Krish",
-  headline: "Building ideas into intelligent experiences.",
-  role: "Android Developer & AI Enthusiast",
-  educationShort: "BTech CST · MAIT",
-  institutionFull: "Maharaja Agrasen Institute of Technology",
-  degreeFull: "BTech in Computer Science and Technology",
+  professionalHeadline: "Android Developer | Agentic AI & AI-Powered Systems",
+  headline: "Building apps. Exploring AI. Turning ideas into products.",
+  heroDescription:
+    "I build Android applications and explore ways to create smarter software through Generative AI, AI integration, and Agentic AI.",
+  role: "Android Developer | Agentic AI & AI-Powered Systems",
+  educationShort: "B.Tech CST · MAIT · 2024–2028",
+  institutionFull: "Maharaja Agrasen Institute of Technology (MAIT)",
+  degreeFull: "B.Tech in Computer Science & Technology (CST)",
+  educationDuration: "2024–2028",
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -24,44 +29,65 @@ export const NAV_ITEMS: readonly NavItem[] = [
 ] as const;
 
 export const ABOUT_PARAGRAPHS: readonly string[] = [
-  "I'm a Computer Science and Technology student at Maharaja Agrasen Institute of Technology, passionate about building software, exploring emerging technologies and turning ideas into functional products.",
-  "My journey started with Android development using Kotlin. Over time, my interests have expanded towards Generative AI, Agentic AI and intelligent software systems.",
-  "I'm constantly learning, building and experimenting with new technologies.",
+  "I'm a Computer Science and Technology undergraduate at MAIT, interested in building software that solves real problems.",
+  "I enjoy taking ideas from concept to working products, experimenting with emerging technologies, and continuously improving my development skills.",
+  "My journey started with Android development, where I learned to build applications using Kotlin. I'm now expanding into Generative AI and Agentic AI, exploring how intelligent systems can make applications more capable and useful.",
+  "I believe the best way to learn technology is to build with it.",
 ] as const;
 
-export const PROJECT_PLACEHOLDERS: readonly ProjectEntry[] = [
+export const PERSONAL_PROJECTS: readonly ProjectEntry[] = [
   {
-    id: "project-01",
+    id: "acadexa",
     index: "01",
-    title: "Project Placeholder 01",
-    category: "Android / Software Engineering",
-    summary:
-      "Placeholder entry reserved for a verified project. Title, technical scope, and outcomes will be added in a later milestone.",
-    status: "placeholder",
-    stackLabel: "Stack to be added",
-    yearLabel: "Pending verification",
+    title: "Acadexa",
+    category: "School ERP SaaS",
+    status: "Work in Progress",
+    description:
+      "A School ERP SaaS platform focused on simplifying school operations through a unified digital system.",
+    developmentApproach: "AI-assisted development using Antigravity.",
+    sourceUrl: "https://github.com/TaankKrish/Acadexa",
   },
   {
-    id: "project-02",
+    id: "preptalk",
     index: "02",
-    title: "Project Placeholder 02",
-    category: "Generative AI / Agentic Systems",
-    summary:
-      "Placeholder entry reserved for a verified project. Title, technical scope, and outcomes will be added in a later milestone.",
-    status: "placeholder",
-    stackLabel: "Stack to be added",
-    yearLabel: "Pending verification",
+    title: "PrepTalk",
+    category: "Android & AI Integration",
+    description:
+      "An AI-powered mock interview coach designed to help users practise interviews, receive feedback, and improve their answers.",
+    technologies: ["Kotlin", "Android Studio", "MVVM Architecture", "Groq API"],
+    developmentApproach: "Independently developed in Android Studio.",
+    sourceUrl: "https://github.com/TaankKrish/PrepTalk",
   },
   {
-    id: "project-03",
+    id: "gym-app",
     index: "03",
-    title: "Project Placeholder 03",
-    category: "Product Engineering",
-    summary:
-      "Placeholder entry reserved for a verified project. Title, technical scope, and outcomes will be added in a later milestone.",
-    status: "placeholder",
-    stackLabel: "Stack to be added",
-    yearLabel: "Pending verification",
+    title: "Gym App",
+    category: "Android Practice Project",
+    description:
+      "An Android practice project built to strengthen my understanding of mobile application development.",
+    technologies: ["Kotlin", "Android Studio"],
+    developmentApproach: "Independently developed in Android Studio.",
+    sourceUrl: "https://github.com/TaankKrish/GymApp",
+  },
+  {
+    id: "clauseshield",
+    index: "04",
+    title: "ClauseShield",
+    category: "Document Intelligence",
+    description:
+      "A Document Intelligence System exploring AI-powered document understanding and analysis.",
+    developmentApproach: "AI-assisted development using Antigravity.",
+    sourceUrl: "https://github.com/TaankKrish/ClauseShield",
+  },
+] as const;
+
+export const CLIENT_PROJECTS: readonly ClientProjectEntry[] = [
+  {
+    id: "adv-kuldeep",
+    title: "ADV KULDEEP",
+    category: "Client Project",
+    description: "Website development project for a legal professional.",
+    statusLabel: "Unpublished — live URL pending approval",
   },
 ] as const;
 
@@ -69,115 +95,93 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
   {
     id: "education-mait",
     category: "Education",
-    title: "BTech in Computer Science and Technology",
+    title: "B.Tech in Computer Science & Technology (CST)",
     organization: "Maharaja Agrasen Institute of Technology (MAIT)",
-    period: "Ongoing",
+    period: "2024–2028",
     description:
-      "Undergraduate studies in Computer Science and Technology, building core foundations in software engineering, systems, and mobile development.",
-    isPlaceholder: false,
+      "Undergraduate degree in Computer Science & Technology, building foundations in software engineering, Android development, and emerging AI systems.",
   },
   {
-    id: "internship-placeholder",
+    id: "sahitya-sanskriti-patrika",
     category: "Internship",
-    title: "Internship Experience (Placeholder)",
-    organization: "Organization to be added",
-    period: "Timeline pending",
+    title: "Intern",
+    organization: "Sahitya Sanskriti Patrika",
+    period: "3 August 2026 – 14 September 2026",
     description:
-      "Placeholder slot for verified internship experience, responsibilities, and engineering contributions.",
-    isPlaceholder: true,
+      "Worked on website development and digital publishing. Gained practical experience with WordPress and Hostinger.",
+    websiteUrl:
+      "https://sahityasanskritipatrika.com/%e0%a4%a4%e0%a4%95%e0%a4%a8%e0%a5%80%e0%a4%95%e0%a5%80-%e0%a4%b8%e0%a4%b9%e0%a4%af%e0%a5%8b%e0%a4%97%e0%a5%80/",
+    websiteLabel: "Visit Website",
   },
   {
-    id: "freelance-placeholder",
-    category: "Freelance",
-    title: "Freelance Work (Placeholder)",
-    organization: "Client / Project details to be added",
-    period: "Timeline pending",
-    description:
-      "Placeholder slot for verified freelance engagements, product builds, and delivered work.",
-    isPlaceholder: true,
-  },
-  {
-    id: "community-placeholder",
+    id: "aws-student-builder-group",
     category: "Community",
-    title: "Technical Community Involvement (Placeholder)",
-    organization: "Community / Society details to be added",
-    period: "Timeline pending",
-    description:
-      "Placeholder slot for verified technical community participation, workshops, or collaborative initiatives.",
-    isPlaceholder: true,
+    title: "AWS Student Builder Group, MAIT",
+    organization: "Maharaja Agrasen Institute of Technology (MAIT)",
+    period: "Leadership Progression",
+    roleProgression: [
+      { role: "Video Editor", stage: "Initial role" },
+      { role: "Social Media Head", stage: "Previous role" },
+      { role: "General Secretary", stage: "Current role" },
+    ],
   },
 ] as const;
 
 export const TECHNOLOGY_GROUPS: readonly TechnologyGroup[] = [
   {
-    id: "currently-used",
-    title: "Currently Used",
-    subtitle: "Core foundation for building software and Android applications.",
-    items: [
-      {
-        name: "Kotlin",
-        context: "Primary language for Android development",
-      },
-      {
-        name: "Android Development",
-        context: "Building native mobile interfaces and app workflows",
-      },
-      {
-        name: "Object-Oriented Design",
-        context: "Structuring maintainable application components",
-      },
-      {
-        name: "Git & Version Control",
-        context: "Collaborative workflows and iterative development",
-      },
-    ],
+    id: "mobile-development",
+    title: "Mobile Development",
+    items: ["Kotlin", "Android Development"],
+  },
+  {
+    id: "programming",
+    title: "Programming",
+    items: ["Python"],
+  },
+  {
+    id: "ai-development",
+    title: "AI Development",
+    items: ["Generative AI", "AI Integration"],
+  },
+  {
+    id: "tools",
+    title: "Tools",
+    items: ["Git", "GitHub"],
   },
   {
     id: "currently-exploring",
     title: "Currently Exploring",
-    subtitle:
-      "Emerging areas of active study, prototyping, and experimentation.",
-    items: [
-      {
-        name: "Generative AI",
-        context: "Foundation models, prompting, and applied intelligence",
-      },
-      {
-        name: "Agentic AI",
-        context: "Tool-using workflows and autonomous task orchestration",
-      },
-      {
-        name: "Intelligent Software Systems",
-        context: "Integrating AI capabilities into practical products",
-      },
-      {
-        name: "Modern Web Architecture",
-        context: "TypeScript, Next.js, and responsive product interfaces",
-      },
-    ],
+    isExploring: true,
+    items: ["Agentic AI", "AI-powered systems"],
   },
+] as const;
+
+export const CREATIVE_INTERESTS: readonly string[] = [
+  "Video editing",
+  "Social media management",
+  "Content creation",
 ] as const;
 
 export const CONTACT_CHANNELS: readonly ContactChannel[] = [
   {
     id: "email",
     label: "Email",
-    value: "Email address — to be added",
-    href: null,
-    isPlaceholder: true,
+    value: "chandrakrish2006@gmail.com",
+    href: "mailto:chandrakrish2006@gmail.com",
+    external: false,
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    value: "github.com/TaankKrish",
+    href: "https://github.com/TaankKrish",
+    external: true,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
     value: "linkedin.com/in/krrish2006",
     href: "https://www.linkedin.com/in/krrish2006/",
-    isPlaceholder: false,
-  },
-  {
-    id: "github",
-    label: "GitHub",
-    value: "GitHub profile — URL to be added",
-    href: null,
-    isPlaceholder: true,
+    external: true,
   },
 ] as const;

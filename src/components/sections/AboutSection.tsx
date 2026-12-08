@@ -6,7 +6,8 @@ const PROFILE_FACTS = [
   { label: "Name", value: SITE_IDENTITY.name },
   { label: "Degree", value: SITE_IDENTITY.degreeFull },
   { label: "Institution", value: SITE_IDENTITY.institutionFull },
-  { label: "Focus", value: "Android (Kotlin) & AI Systems" },
+  { label: "Duration", value: SITE_IDENTITY.educationDuration },
+  { label: "Focus", value: "Android (Kotlin) & AI Integration" },
 ] as const;
 
 export function AboutSection() {
@@ -21,7 +22,7 @@ export function AboutSection() {
           index="01"
           eyebrow="About"
           title="Software craft, grounded in curiosity."
-          description="Undergraduate engineer building a foundation in mobile software while exploring intelligent, agentic systems."
+          description="Undergraduate engineer building a foundation in Android software while exploring Generative AI and Agentic AI."
           headingId="about-heading"
         />
 

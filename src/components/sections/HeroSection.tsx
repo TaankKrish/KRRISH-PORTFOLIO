@@ -121,7 +121,7 @@ export function HeroSection() {
           <ScrollAnimation
             desktopSequence={DESKTOP_SEQUENCE}
             mobileSequence={MOBILE_SEQUENCE}
-            posterAlt="Portrait of Krish"
+            posterAlt="Portrait of Krish, Android Developer and AI Enthusiast"
             scrollTargetRef={heroStageRef}
             preloadStrategy="progressive"
             reverseSupported={true}
@@ -153,7 +153,7 @@ export function HeroSection() {
               style={getRevealStyle(stage2Factor, 10, 3)}
               className="font-mono-label mt-3 text-xs tracking-[0.22em] text-zinc-300 uppercase will-change-[opacity,transform] sm:mt-4 sm:text-sm"
             >
-              Android Developer &middot; AI Enthusiast
+              {SITE_IDENTITY.professionalHeadline}
             </p>
 
             {/* Stage 3: Main Headline (word-by-word entrance) */}
@@ -188,9 +188,7 @@ export function HeroSection() {
               style={getRevealStyle(stage4Factor, 12, 3)}
               className="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-300 will-change-[opacity,transform] sm:mt-6 sm:text-base lg:text-lg"
             >
-              Computer Science &amp; Technology student at MAIT focused on
-              Android development, software engineering, and emerging
-              intelligent systems.
+              {SITE_IDENTITY.heroDescription}
             </p>
 
             {/* Stage 5a: Action CTAs */}

@@ -8,17 +8,31 @@ export interface ProjectEntry {
   index: string;
   title: string;
   category: string;
-  summary: string;
-  status: "placeholder" | "verified";
-  stackLabel: string;
-  yearLabel: string;
+  description: string;
+  developmentApproach: string;
+  technologies?: readonly string[];
+  status?: "Work in Progress";
+  sourceUrl?: string;
+}
+
+export interface ClientProjectEntry {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  statusLabel: string;
+  liveUrl?: string;
 }
 
 export type ExperienceCategory =
   | "Education"
   | "Internship"
-  | "Freelance"
   | "Community";
+
+export interface RoleProgressionStep {
+  role: string;
+  stage: "Initial role" | "Previous role" | "Current role";
+}
 
 export interface ExperienceEntry {
   id: string;
@@ -26,26 +40,23 @@ export interface ExperienceEntry {
   title: string;
   organization: string;
   period: string;
-  description: string;
-  isPlaceholder: boolean;
-}
-
-export interface TechnologyItem {
-  name: string;
-  context: string;
+  description?: string;
+  roleProgression?: readonly RoleProgressionStep[];
+  websiteUrl?: string;
+  websiteLabel?: string;
 }
 
 export interface TechnologyGroup {
   id: string;
   title: string;
-  subtitle: string;
-  items: TechnologyItem[];
+  isExploring?: boolean;
+  items: readonly string[];
 }
 
 export interface ContactChannel {
-  id: "email" | "linkedin" | "github";
+  id: "email" | "github" | "linkedin";
   label: string;
   value: string;
-  href: string | null;
-  isPlaceholder: boolean;
+  href: string;
+  external: boolean;
 }

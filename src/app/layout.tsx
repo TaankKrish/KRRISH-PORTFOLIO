@@ -5,6 +5,7 @@ import {
   HERO_POSTER_FRAME,
   MOBILE_SEQUENCE_MEDIA_QUERY,
 } from "@/lib/sequence";
+import { getProductionSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,25 +26,53 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = getProductionSiteUrl();
+
+const SEO_TITLE =
+  "Krish — Android Developer | Agentic AI & AI-Powered Systems";
+const SEO_DESCRIPTION =
+  "Portfolio of Krish, a Computer Science and Technology undergraduate at MAIT building Android applications with Kotlin and exploring Generative AI, AI Integration, and Agentic AI.";
+
 export const metadata: Metadata = {
-  title: "Krish — Android Developer & AI Enthusiast",
-  description:
-    "Personal portfolio of Krish, Computer Science and Technology student at MAIT exploring Android development, software engineering, Generative AI, and Agentic AI.",
+  ...(siteUrl
+    ? {
+        metadataBase: new URL(siteUrl),
+        alternates: { canonical: "/" },
+      }
+    : {}),
+  title: SEO_TITLE,
+  description: SEO_DESCRIPTION,
   keywords: [
     "Krish",
     "Android Developer",
     "Kotlin",
-    "AI Enthusiast",
+    "Android Development",
     "Generative AI",
+    "AI Integration",
     "Agentic AI",
+    "Python",
     "MAIT",
-    "Portfolio",
   ],
   openGraph: {
-    title: "Krish — Android Developer & AI Enthusiast",
-    description:
-      "Building ideas into intelligent experiences. Computer Science and Technology student at MAIT.",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     type: "website",
+    siteName: "Krish Portfolio",
+    ...(siteUrl ? { url: siteUrl } : {}),
+    images: [
+      {
+        url: HERO_POSTER_FRAME,
+        width: 800,
+        height: 450,
+        alt: "Portrait of Krish, Android Developer and AI Enthusiast",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    images: [HERO_POSTER_FRAME],
   },
 };
 

@@ -54,20 +54,23 @@ test("responsive sequence selection and frame mapping support desktop and mobile
   assert.match(scrollAnimSrc, /loadedMap\.clear\(\)/);
 });
 
-test("portfolio data keeps verified LinkedIn and preserves placeholders", () => {
+test("portfolio data contains finalized projects, experience, contacts, and client project separation", () => {
   const portfolioSrc = fs.readFileSync(
     path.join(ROOT, "src", "data", "portfolio.ts"),
     "utf8"
   );
 
   assert.match(portfolioSrc, /https:\/\/www\.linkedin\.com\/in\/krrish2006\//);
-  assert.match(
-    portfolioSrc,
-    /Maharaja Agrasen Institute of Technology/
-  );
-  assert.doesNotMatch(portfolioSrc, /mailto:/);
-  assert.doesNotMatch(portfolioSrc, /https:\/\/github\.com\//);
-  assert.match(portfolioSrc, /status:\s*"placeholder"/);
+  assert.match(portfolioSrc, /https:\/\/github\.com\/TaankKrish/);
+  assert.match(portfolioSrc, /mailto:chandrakrish2006@gmail\.com/);
+  assert.match(portfolioSrc, /https:\/\/github\.com\/TaankKrish\/Acadexa/);
+  assert.match(portfolioSrc, /https:\/\/github\.com\/TaankKrish\/PrepTalk/);
+  assert.match(portfolioSrc, /https:\/\/github\.com\/TaankKrish\/GymApp/);
+  assert.match(portfolioSrc, /https:\/\/github\.com\/TaankKrish\/ClauseShield/);
+  assert.match(portfolioSrc, /ADV KULDEEP/);
+  assert.match(portfolioSrc, /Sahitya Sanskriti Patrika/);
+  assert.match(portfolioSrc, /AWS Student Builder Group, MAIT/);
+  assert.match(portfolioSrc, /Work in Progress/);
 });
 
 test("Hero and ScrollAnimation implement live frame counter and reduced motion guard", () => {
@@ -95,14 +98,20 @@ test("Hero and ScrollAnimation implement live frame counter and reduced motion g
   assert.match(heroSrc, /tabIndex=\{ctasFactor < 0\.05 \? -1 : undefined\}/);
 });
 
-test("technical SEO foundation files and safe external link attributes exist", () => {
+test("technical SEO foundation files, JSON-LD, and safe external link attributes exist", () => {
   assert.equal(fs.existsSync(path.join(ROOT, "src", "app", "icon.svg")), true);
   assert.equal(fs.existsSync(path.join(ROOT, "src", "app", "robots.ts")), true);
   assert.equal(fs.existsSync(path.join(ROOT, "src", "app", "sitemap.ts")), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "src", "lib", "seo.ts")), true);
 
   const contactSrc = fs.readFileSync(
     path.join(ROOT, "src", "components", "sections", "ContactSection.tsx"),
     "utf8"
   );
-  assert.match(contactSrc, /rel="noopener noreferrer"/);
+  const pageSrc = fs.readFileSync(
+    path.join(ROOT, "src", "app", "page.tsx"),
+    "utf8"
+  );
+  assert.match(contactSrc, /noopener noreferrer/);
+  assert.match(pageSrc, /application\/ld\+json/);
 });
